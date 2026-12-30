@@ -1,0 +1,18 @@
+{
+  "name": "Ballera Golf Sim",
+  "short_name": "Golf Sim",
+  "description": "Book the Ballera Golf Sim bay in half-hours, 5:30pm–9:30pm daily, up to 1 hour per person.",
+  "id": "./",
+  "start_url": "./#book",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f4d34",
+  "theme_color": "#0f4d34",
+  "lang": "en-AU",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

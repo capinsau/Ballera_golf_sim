@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4d34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Golf Sim">
+<title>Ballera Golf Sim bookings</title>
+<meta name="description" content="Book the Ballera Golf Sim bay. Book in half-hours, 5:30pm–9:30pm daily, up to 1 hour per person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* ====== SETTINGS: Supabase project tirrawarra-golf-sim, where everything for Ballera is named ballera_* ====== */
+window.TGS_CONFIG = {
+  supabaseUrl: "https://bwfhyatecqzsthtjrmge.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3Zmh5YXRlY3F6c3RodGpybWdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MzkxNTIsImV4cCI6MjExMzExNTE1Mn0.ozGD9jA0OKTLPCWoYjKlTn2fILvEKgMic_d6qbSlVL0", // public by design: only lets visitors book, cancel their own booking and see taken times
+  staffEmailDomain: "balleragolfsim.com",     // staff log in with just the username part
+  siteUrl: ""                                    // optional: the site's web address for the QR code; blank = this page's own address
+};
+/* =========================================================== */
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f4,#0c1712);--card:light-dark(#fff,#13231b);--ink:light-dark(#122019,#e8efe9);--mute:light-dark(#5b6b62,#97a89d);--line:light-dark(#dbe3dc,#24382d);--green:#0f4d34;--turf:#1b6b47;--flag:#f2c230;--red:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+html{overscroll-behavior-x:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.install{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:20px}
+.install img{width:48px;height:48px;border-radius:12px;flex:none}
+.install p{margin:0;flex:1 1 200px}
+.install button.get{background:var(--turf);color:#fff;border-color:var(--turf);font-weight:700}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--green);color:#fff;position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;position:relative}
+header h1{font-size:clamp(36px,7vw,56px)}
+header p{margin:6px 0 20px;color:#cfe3d6}
+header svg.hill{position:absolute;inset:auto 0 0 0;width:100%;height:70px}
+nav{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 16px;position:relative}
+nav a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.flag{width:clamp(104px,14vw,150px);height:auto;align-self:start;margin-bottom:12px}
+@media(max-width:480px){nav{gap:0}nav a{padding:12px 8px;white-space:nowrap;flex:none}}
+</style>
+<header>
+  <svg class="hill" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C300 10 700 60 1200 15 L1200 70Z" fill="#1b6b47"/></svg>
+  <div class="in">
+    <div>
+      <h1>Ballera Golf Sim</h1>
+      <p>Book the bay · 5:30pm–9:30pm daily · book in half-hours · max 1 hour per person per day</p>
+    </div>
+    <img class="flag" src="logo.png" alt="Ballera Dunes GC logo" width="120" height="120">
+  </div>
+  <nav>
+    <a href="#book" id="nb">Book</a>
+    <a href="#how" id="nh">How to Play</a>
+    <a href="#qr" id="nq">QR code</a>
+    <a href="#staff" id="ns">Staff</a>
+  </nav>
+</header>
+
+<main>
+<p id="status" role="status" class="hidden" style="margin:0 0 12px;font-weight:600"></p>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.book{grid-template-columns:minmax(0,1fr)}}
+.step{font-family:"Barlow Condensed",sans-serif;font-size:24px;margin:18px 0 10px}
+.dayrow{display:flex;gap:6px;align-items:stretch}
+.dayrow .days{flex:1 1 auto}
+.dnav{flex:none;width:36px;min-height:76px;padding:0;font-size:26px;line-height:1;color:var(--turf)}
+.days{display:flex;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button{flex:none;width:68px;height:76px;padding:0;display:grid;place-items:center;line-height:1.1;scroll-snap-align:start}
+.days b{font-size:22px;display:block}
+.days small{font-size:13px;color:var(--mute)}
+.on{background:var(--turf)!important;color:#fff!important;border-color:var(--turf)!important}
+.on small{color:#d6eadc!important}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.times button:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.times button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px 4px;min-height:56px}
+.times button small{font-size:12px;opacity:.75}
+.times button.on::before{content:'\2713';font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+form input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.sum{background:var(--green);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:6px}
+.sum b{font-family:"Barlow Condensed",sans-serif;font-size:26px;display:block;line-height:1.1}
+.req{color:var(--red);font-weight:700}
+.reqnote{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.ferr{color:var(--red);font-size:14px;font-weight:600;margin:4px 0 0}
+.bad{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}
+.badbox{outline:2px solid var(--red);outline-offset:4px;border-radius:10px}
+.terms{margin-top:16px;border:2px solid #8a8a8a;border-radius:12px;padding:0 14px;background:#fff;color:#122019;animation:termsrgb 9s ease-in-out infinite}
+.terms[open]{animation:none}
+.terms:has(~ .agree input:checked){animation:none}
+/* RGB breathing: glows up and fades down in red, then green, then blue. */
+@keyframes termsrgb{0%,33.3%,66.6%,100%{border-color:#8a8a8a;box-shadow:0 0 0 0 #0000}16.6%{border-color:#ff2b2b;box-shadow:0 0 18px 5px #ff2b2b}50%{border-color:#12c74a;box-shadow:0 0 18px 5px #12c74a}83.3%{border-color:#2b7bff;box-shadow:0 0 18px 5px #2b7bff}}
+.terms summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.terms h4.clauses{margin:2px 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:20px;line-height:1.1}
+.terms ol{margin:0 0 12px;padding-left:2.4em;font-size:14px;max-height:320px;overflow:auto}
+.terms li{margin-bottom:8px}
+form label.agree{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px}
+form label.agree input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--turf)}
+.go{width:100%;margin-top:18px;background:var(--flag);color:#14110a;border-color:var(--flag);font-weight:700}
+.msg{font-weight:600;margin:10px 0 0}
+.err{color:var(--red)}
+.ok{background:light-dark(#e6f3ea,#173426);border:1px solid var(--turf);border-radius:12px;padding:14px;margin-top:12px;font-weight:500}
+.key{display:flex;gap:14px;align-items:center;margin-top:20px;background:var(--flag);color:#14110a;border-radius:16px;padding:16px 18px}
+.key svg{width:40px;height:40px;flex:none}
+.key p{margin:0}
+.key strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.x{color:var(--red);background:transparent}
+.logday{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+.logday summary{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:52px;padding:10px 14px;cursor:pointer;list-style:none}
+.logday summary::-webkit-details-marker{display:none}
+.logday summary::before{content:"\25B8";color:var(--turf);font-size:14px}
+.logday[open] summary::before{content:"\25BE"}
+.logday summary b{font-family:"Barlow Condensed",sans-serif;font-size:20px;flex:1 1 160px}
+.logday .pill{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.logday .pill.ok{color:var(--turf)}
+.logday .pill.no{color:var(--red)}
+.logday .inner{padding:0 14px 12px}
+.logday .when{white-space:nowrap}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;font-size:14px;font-weight:600;cursor:pointer}
+.tick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--red)}
+.logday td.pick{padding-block:0}
+.logday tr:has(.pick input:checked){background:light-dark(#fdeceb,#331b19)}
+.logbar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px 14px;background:var(--card);border:1px solid var(--red);border-radius:12px}
+.logbar b{flex:1 1 100px}
+.logbar .del{background:var(--red);border-color:var(--red);color:light-dark(#fff,#14110a);font-weight:700}
+.sched{margin-top:18px}
+.sched .list li{padding:10px 0}
+.sched li.bk span:last-child{font-weight:700}
+.sched li.bk .when::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--turf);margin-right:8px}
+.sched li.free span:last-child{color:var(--turf);font-weight:600}
+.sched li.past{color:var(--mute)}
+.sched .when{font-weight:600;min-width:9em}
+.times button small.who{opacity:1;font-weight:600;text-decoration:none;display:inline-block;color:var(--ink)}
+</style>
+<style>
+.collect{border:0;border-radius:18px;padding:24px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);text-align:center}
+.collect::backdrop{background:rgba(0,0,0,.6)}
+.collect h2{font-size:32px;line-height:1.1}
+.collect p{margin:10px 0 0}
+.collect .left{font-weight:700;color:var(--red)}
+.collect button{width:100%;margin-top:12px}
+.due{flex-basis:100%;font-size:14px}
+.due button{width:100%;margin-top:6px}
+.due .got{color:var(--turf);font-weight:700}
+</style>
+<dialog class="collect" id="collect" aria-labelledby="ctitle">
+  <h2 id="ctitle">Have you collected the equipment?</h2>
+  <p id="cwhen"></p>
+  <p>Collect the <strong>Garmin R50 Launch Monitor</strong> and <strong>Balls</strong> from the Ballera Bar, then confirm here.</p>
+  <p class="left" id="cleft"></p>
+  <button type="button" class="go" id="cyes">Yes, I've collected them</button>
+  <button type="button" id="cno">Not yet</button>
+  <p class="ferr hidden" id="cerr" role="alert">Couldn't save that. Check your connection and try again.</p>
+</dialog>
+<section id="v-book">
+  <div class="install hidden" id="install">
+    <img src="icon-192.png" alt="">
+    <p id="installtext"><strong>Get the Golf Sim app.</strong> Add it to your home screen to book in one tap next time.</p>
+    <button type="button" class="get hidden" id="installbtn">Install app</button>
+    <button type="button" id="installno" aria-label="Hide this">Not now</button>
+  </div>
+  <div class="book">
+    <div>
+      <h2 class="step">1. Pick a day</h2>
+      <div class="dayrow"><button type="button" class="dnav" id="dprev" aria-label="Earlier dates">&#8249;</button><div class="days scroll" id="days" aria-label="Day"></div><button type="button" class="dnav" id="dnext" aria-label="Later dates">&#8250;</button></div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--mute)">Book up to 2 months ahead.</p>
+      <h2 class="step">2. Choose your half-hours <span class="req" aria-hidden="true">*</span></h2>
+      <p style="margin:-4px 0 10px">Tap one box for <strong>30 minutes</strong>, or two boxes next to each other for <strong>1 hour</strong>. <strong>Limit: 2 half-hours per person per day.</strong></p>
+      <div class="times" id="times"><p style="color:var(--mute)">Loading times…</p></div>
+      <p class="ferr hidden" id="e-time">Please tick at least one half-hour box.</p>
+      <p style="color:var(--mute);font-size:14px">Crossed-out boxes are already booked or have passed.</p>
+      <div class="sched card">
+        <h3 id="schedtitle" style="font-size:24px">Who's booked</h3>
+        <ul class="list" id="sched"><li style="color:var(--mute)">Loading…</li></ul>
+      </div>
+    </div>
+    <div>
+      <form class="card" id="form" novalidate>
+        <div class="sum" id="sum"><b>Choose a time</b>Pick a day and start time</div>
+        <p class="reqnote"><span class="req">*</span> Required</p>
+        <label for="fname">Name <span class="req" aria-hidden="true">*</span></label>
+        <input id="fname" autocomplete="name" required aria-describedby="e-fname">
+        <p class="ferr hidden" id="e-fname">Please enter your name.</p>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--mute)">Your name shows on the day's booking list for everyone to see. Your mobile and email are only seen by staff.</p>
+        <label for="fphone">Mobile <span class="req" aria-hidden="true">*</span></label>
+        <input id="fphone" type="tel" autocomplete="tel" required aria-describedby="e-fphone">
+        <p class="ferr hidden" id="e-fphone">Please enter an Australian mobile number, like 0412 345 678.</p>
+        <label for="femail">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="femail" type="email" autocomplete="email" required aria-describedby="e-femail">
+        <p class="ferr hidden" id="e-femail">Please enter a valid email address.</p>
+        <details class="terms" id="terms">
+          <summary>Terms and conditions</summary>
+          <h4 class="clauses">Clauses</h4>
+          <ol>
+            <li><strong>Balls and Launch Monitor.</strong> Collect the Balls and Launch Monitor from the Ballera Bar at the start of your session and return them to the bar when you finish, and no later than 9:30pm. The person who booked is responsible for them until they're returned. Lost or damaged items may be charged for.</li>
+            <li><strong>Confirm collection.</strong> Once you have the Balls and Launch Monitor, confirm it on this page, on the phone you booked with. If collection isn't confirmed within 15 minutes of your start time, the booking is cancelled automatically and the time is freed for others.</li>
+            <li><strong>Equipment care.</strong> Use the simulator, screen, projector, hitting mat and clubs with care. Hit only from the mat, toward the screen, with golf balls supplied or approved by the venue.</li>
+            <li><strong>Damage.</strong> The person who books is responsible for loss or damage caused by their group beyond normal wear and tear, including damage to the impact screen, projector, sensors, mats, clubs or walls. Repair or replacement costs may be charged.</li>
+            <li><strong>Report problems.</strong> Tell staff straight away about any fault, damage or ball marks off the screen. Don't try to adjust or repair the equipment yourself.</li>
+            <li><strong>Safety.</strong> Only one person in the hitting area at a time. Everyone else stays behind the safety line. Check the area is clear before every swing.</li>
+            <li><strong>Food and drink.</strong> No food or drink on the hitting mat.</li>
+            <li><strong>Booking list.</strong> The name you book under is shown publicly on the day's booking list. Mobile numbers and emails are only seen by staff.</li>
+            <li><strong>Booking limit.</strong> Each person may book up to two half-hours (1 hour in total) per day, as one booking. Extra bookings under the same name, or under different names for the same group to get around the limit, may be cancelled by staff.</li>
+            <li><strong>Timing.</strong> Sessions start and finish at the booked times, and the last booking finishes at 9:30pm when the Ballera Bar closes. Late arrival doesn't extend the session. Please leave the bay tidy for the next group.</li>
+            <li><strong>Cancellations.</strong> Cancel from "Your bookings" as early as you can so others can use the bay.</li>
+            <li><strong>Own risk.</strong> You use the bay and equipment at your own risk, except where the law says otherwise.</li>
+          </ol>
+        </details>
+        <label class="agree" id="agreebox"><input type="checkbox" id="fagree"> <span>I've read and agree to the terms and conditions, on behalf of everyone in my group <span class="req" aria-hidden="true">*</span></span></label>
+        <p class="ferr hidden" id="e-fagree">Please tick to agree to the terms and conditions.</p>
+        <button class="go" type="submit" id="go">Confirm booking</button>
+        <p class="msg" id="msg" role="alert"></p>
+      </form>
+      <div class="key">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#fff" stroke="currentColor" stroke-width="3"/><g fill="currentColor" opacity=".55"><circle cx="15" cy="14" r="1.8"/><circle cx="22" cy="12" r="1.8"/><circle cx="27" cy="18" r="1.8"/><circle cx="13" cy="21" r="1.8"/><circle cx="20" cy="19" r="1.8"/><circle cx="25" cy="25" r="1.8"/><circle cx="17" cy="27" r="1.8"/></g></svg>
+        <p><strong>On the day</strong>Collect the Balls and Launch Monitor from the Ballera Bar, and return them to the bar when you finish.<br><b>Before you collect the equipment</b>, please review <a href="#how" style="color:inherit;font-weight:700">How to Play</a>.<br><b>Confirm on this page once you have them.</b> If you haven't confirmed within 15 minutes of your start time, your booking is cancelled automatically.<br><b>The bar closes at 9:30pm</b>, so the last booking finishes at 9:30pm.<br><b>Make sure you hand the equipment back to the bar by 9:30pm, before it closes.</b></p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3 style="font-size:24px">Your bookings</h3>
+        <p style="margin:4px 0 0;color:var(--mute);font-size:14px">Bookings made on this phone.</p>
+        <p class="ferr hidden" id="expired" role="alert"></p>
+        <ul class="list" id="mine"><li style="color:var(--mute)">None yet.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{max-width:800px;margin:8px auto;text-align:center}
+.how h2{font-size:36px}
+.how p{margin:8px 0 16px;color:var(--mute)}
+.how .note{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--flag);border-radius:12px;padding:14px 16px;text-align:left}
+.how .note{margin:8px 0 16px}
+.how .note p{margin:0;color:inherit}
+.how .note p+p{margin-top:10px}
+.how a{color:inherit;display:inline-block;padding:10px}
+.how .vid{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+.how iframe{display:block;width:100%;height:100%;border:0}
+</style>
+<section id="v-how" class="hidden">
+  <div class="how">
+    <h2>How to Play</h2>
+    <p>Watch this short video before your session.</p>
+    <div class="note">
+      <p>Place the launch monitor within the <strong>yellow spray-painted box</strong> on the mat.</p>
+      <p><strong>Playing left-handed?</strong> Move the launch monitor and its HDMI cable to the opposite side of the tee-off area. The launch monitor runs on its own battery, so it doesn't need to be near mains power.</p>
+      <p>Left-handed and right-handed profiles have already been set up.</p>
+    </div>
+    <div class="vid" id="howvid"></div>
+    <p><a href="https://www.youtube.com/watch?v=Idm-oCDx0pU&amp;t=66s" target="_blank" rel="noopener">Video not playing? Open it on YouTube</a></p>
+    <p><a href="https://www.kinetic.com.ph/cdn/shop/files/Approach_R50_OM_EN-US.pdf" target="_blank" rel="noopener">Garmin Approach R50 owner's manual</a></p>
+  </div>
+</section>
+
+<style>
+.poster{max-width:520px;margin:8px auto;background:#fff;color:#122019;border-radius:20px;overflow:hidden;border:1px solid var(--line);text-align:center}
+.poster .top{background:var(--green);color:#fff;padding:24px 20px}
+.poster h2{font-size:44px}
+.poster .top p{margin:6px 0 0;color:#cfe3d6}
+#qrbox{padding:24px 40px 8px}
+#qrbox svg{width:100%;height:auto;display:block}
+.qrwrap{position:relative}
+.qrlogo{position:absolute;left:50%;top:50%;width:22%;transform:translate(-50%,-50%);background:#fff;padding:4px;border-radius:50%}
+.qrlogo img{display:block;width:100%;height:auto}
+.poster .foot{padding:4px 20px 24px;font-weight:600}
+.poster .foot span{display:block;font-weight:400;color:#5b6b62;font-size:14px;overflow-wrap:anywhere}
+@media print{header,#status,.noprint{display:none!important}body{background:#fff}.poster{border:0}}
+</style>
+<section id="v-qr" class="hidden">
+  <div class="poster">
+    <div class="top"><h2>Scan to book the bay</h2><p>Ballera Golf Sim · book in half-hours, 5:30pm–9:30pm</p></div>
+    <div id="qrbox"></div>
+    <div class="foot">Pick a time, add your name, done.<br>Collect the Balls and Launch Monitor from the Ballera Bar.<span id="qrurl"></span></div>
+  </div>
+  <p class="noprint" style="text-align:center"><button type="button" id="print">Print poster</button></p>
+</section>
+
+<style>
+.staff{display:grid;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats b{font-family:"Barlow Condensed",sans-serif;font-size:40px;display:block;line-height:1}
+.stats span{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ah{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px;align-items:end}
+.ah select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.ah .go{grid-column:1/-1}
+.login{max-width:420px;margin:0 auto}
+.login svg{width:44px;height:44px;margin-bottom:6px}
+.login label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.login input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<section id="v-staff" class="hidden">
+  <form id="lock" class="card login" novalidate>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="18" width="24" height="17" rx="3" fill="#0f4d34"/><path d="M13 18v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#0f4d34" stroke-width="3.5"/><circle cx="20" cy="26" r="2.5" fill="#f2c230"/></svg>
+    <h3 style="font-size:28px">Staff login</h3>
+    <label for="lu">Username</label><input id="lu" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+    <button class="go" type="submit" id="lockgo">Log in</button>
+    <p class="msg" id="lockmsg" role="alert"></p>
+  </form>
+  <div id="isstaff" class="staff hidden">
+    <div class="row" style="justify-content:flex-end"><button type="button" id="refresh">Refresh</button><button type="button" id="csv">Download spreadsheet (CSV)</button><button type="button" id="logout">Log out</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h3 style="font-size:26px;margin-bottom:8px">Upcoming bookings</h3>
+      <table class="stack"><thead><tr><th>When</th><th>Name</th><th>Mobile</th><th>Email</th><th>Booked</th><th>Equipment</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="msg" id="staffmsg"></p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:26px">Add an after-hours session</h3>
+      <p style="margin:4px 0 0;color:var(--mute);font-size:14px">For when the simulator is opened outside 5:30pm–9:30pm. You can add sessions up to 1 month back or 2 months ahead. If a session runs into normal hours, that time is blocked on the Book page.</p>
+      <form id="ahform" class="ah" novalidate>
+        <div><label for="ahname">Name or group <span class="req">*</span></label><input id="ahname" maxlength="80" autocomplete="off"></div>
+        <div><label for="ahday">Date <span class="req">*</span></label><input id="ahday" type="date"></div>
+        <div><label for="ahstart">Start <span class="req">*</span></label><select id="ahstart"></select></div>
+        <div><label for="ahend">Finish <span class="req">*</span></label><select id="ahend"></select></div>
+        <div><label for="ahphone">Mobile <span class="req">*</span></label><input id="ahphone" type="tel" maxlength="30" autocomplete="off"></div>
+        <div><label for="ahemail">Email <span class="req">*</span></label><input id="ahemail" type="email" maxlength="120" autocomplete="off"></div>
+        <button class="go" type="submit" id="ahgo">Add session</button>
+      </form>
+      <p class="msg" id="ahmsg" role="status"></p>
+      <div id="ahpast" class="hidden">
+        <h4 style="margin:18px 0 4px">Past after-hours sessions</h4>
+        <table class="stack"><thead><tr><th>When</th><th>Name</th><th>Mobile</th><th>Email</th><th></th></tr></thead><tbody id="ahrows"></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="font-size:26px">Booking log</h3><button type="button" id="logcsv">Download full log (CSV)</button></div>
+      <p style="margin:4px 0 10px;color:var(--mute);font-size:14px">Every booking made and cancelled, grouped by session day. Tap a day to see its entries. Days more than 1 month old are deleted automatically each night. To delete entries yourself, tick them and tap Delete. This only removes them from the log. It doesn't cancel a booking.</p>
+      <div id="logdays"></div>
+      <div class="logbar hidden" id="logbar"><b id="logcount" aria-live="polite"></b><button type="button" id="logclear">Clear ticks</button><button type="button" class="del" id="logdel">Delete</button></div>
+      <p class="msg" id="logmsg"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const C=window.TGS_CONFIG,TZ='Australia/Brisbane',FIRST=35,LAST=42; // half hours from midnight: 35 = 5:30pm, 43 = 9:30pm
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const slotLabel=s=>{const H=Math.floor(s/2),x=H%12||12;return x+(s%2?':30':'')+(H%24<12?'am':'pm')};
+const utc=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const addDays=(s,i)=>{const t=utc(s);t.setUTCDate(t.getUTCDate()+i);return t.toISOString().slice(0,10)};
+const fmt=(s,o)=>utc(s).toLocaleDateString('en-AU',{timeZone:'UTC',...o});
+const dayName=s=>fmt(s,{weekday:'long',day:'numeric',month:'short'});
+function nowTZ(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,half:(+p.hour)*2+(+p.minute)/30}}
+const status=(t,bad)=>{$('status').textContent=t||'';$('status').classList.toggle('hidden',!t);$('status').style.color=bad?'var(--red)':'var(--mute)'};
+
+const configured=C&&/^https:\/\//.test(C.supabaseUrl)&&!/YOUR-/.test(C.supabaseAnonKey);
+let sb=null;
+try{if(configured&&window.supabase)sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{storageKey:'ballera-golf-sim-auth'}})}catch(e){}
+if(!configured)status('Setup needed: add your Supabase URL and key at the top of index.html.',1);
+else if(!sb)status('Couldn\u2019t load the booking system. Check your internet connection and reload.',1);
+
+let today=nowTZ().d,days=[],sel={d:today,s:null,n:1},taken=[],sched=[],busy=false;
+const addMonths=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1+n,1));const last=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();t.setUTCDate(Math.min(d,last));return t.toISOString().slice(0,10)};
+const buildDays=()=>{today=nowTZ().d;const lim=addMonths(today,2);days=[];for(let s=today;s<=lim;s=addDays(s,1))days.push(s);if(!days.includes(sel.d))sel.d=today};
+
+/* ---------- views ---------- */
+function route(){
+  const v=['book','how','qr','staff'].includes(location.hash.slice(1))?location.hash.slice(1):'book';
+  for(const k of ['book','how','qr','staff'])$('v-'+k).classList.toggle('hidden',k!==v);
+  for(const [k,id] of [['book','nb'],['how','nh'],['qr','nq'],['staff','ns']])v===k?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
+  // The video loads only when its tab is open, and stops when you leave it.
+  $('howvid').innerHTML=v==='how'?'<iframe src="https://www.youtube-nocookie.com/embed/Idm-oCDx0pU?start=66&playsinline=1&rel=0" title="How to Play video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':'';
+  if(v==='qr')drawQR();
+  if(v==='staff')checkStaff();
+}
+addEventListener('hashchange',route);
+
+/* ---------- swipe between pages ---------- */
+// Swipe left for the next tab, right for the previous one. Ignored on anything that scrolls
+// sideways itself (like the date strip), in form fields, when zoomed in, and at the screen
+// edges, where phones use the same swipe to go back.
+let swipe=null;
+addEventListener('touchstart',e=>{
+  const t=e.touches[0],el=e.target;swipe=null;
+  if(e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.05))return;
+  if(t.clientX<24||t.clientX>innerWidth-24||el.closest('input,select,textarea,dialog'))return;
+  for(let n=el.closest('.scroll');n;n=n.parentElement.closest('.scroll'))if(n.scrollWidth>n.clientWidth+1)return;
+  swipe={x:t.clientX,y:t.clientY,at:Date.now()};
+},{passive:true});
+addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+addEventListener('touchend',e=>{
+  const s=swipe;swipe=null;if(!s||e.touches.length)return;
+  const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*2||Date.now()-s.at>800||String(getSelection()))return;
+  const tabs=[...document.querySelectorAll('nav a')],i=tabs.findIndex(a=>a.hasAttribute('aria-current')),to=tabs[i+(dx<0?1:-1)];
+  if(!to)return;
+  addEventListener('hashchange',()=>{
+    const y=to.parentElement.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y);
+    const v=$('v-'+to.hash.slice(1));
+    if(v.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.animate([{transform:`translateX(${dx<0?60:-60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'});
+  },{once:true});
+  to.click();
+},{passive:true});
+
+/* ---------- booking ---------- */
+function renderDays(){
+  $('days').innerHTML=days.map(s=>`<button type="button" data-d="${s}" class="${s===sel.d?'on':''}"><span><small>${s===today?'Today':fmt(s,{weekday:'short'})}</small><b>${utc(s).getUTCDate()}</b><small>${fmt(s,{month:'short'})}</small></span></button>`).join('');
+}
+function free(s){
+  const n=nowTZ();
+  if(sel.d===n.d&&s<=n.half)return false;
+  return !taken.includes(s);
+}
+function renderTimes(){
+  if(sel.s!==null&&(!free(sel.s)||(sel.n===2&&!free(sel.s+1)))){sel.s=null;sel.n=1}
+  const ss=[];for(let s=FIRST;s<=LAST;s++)ss.push(s);
+  $('times').innerHTML=ss.map(s=>`<button type="button" data-s="${s}" class="${sel.s!==null&&s>=sel.s&&s<sel.s+sel.n?'on':''}" aria-pressed="${sel.s!==null&&s>=sel.s&&s<sel.s+sel.n}" ${free(s)?'':'disabled'}>${slotLabel(s)}<small>to ${slotLabel(s+1)}</small>${whoAt(s)?`<small class="who">${esc(whoAt(s))}</small>`:''}</button>`).join('');
+  $('sum').innerHTML=sel.s===null?'<b>Choose a time</b>Pick a day and tick one or two half-hours':`<b>${esc(dayName(sel.d))}</b>${slotLabel(sel.s)} – ${slotLabel(sel.s+sel.n)} · ${sel.n===2?'1 hour':'30 minutes'}`;
+}
+const whoAt=s=>{if(!sched)return'';const b=sched.find(x=>s>=x.start_slot&&s<x.start_slot+x.slots);return b?b.who:''};
+function renderSched(){
+  $('schedtitle').textContent='Bookings: '+dayName(sel.d);
+  const n=nowTZ(),rows=[];
+  for(let s=FIRST;s<=LAST;s++){
+    const past=sel.d===n.d&&s+1<=n.half, who=whoAt(s), booked=who||(!sched&&taken.includes(s));
+    rows.push(`<li class="${booked?'bk':past?'past':'free'}"><span class="when">${slotLabel(s)} – ${slotLabel(s+1)}</span><span>${who?esc(who):booked?'Booked':past?'Finished':'Free'}</span></li>`);
+  }
+  $('sched').innerHTML=rows.join('');
+}
+let loadSeq=0;
+async function loadTaken(){
+  if(!sb)return;
+  const my=++loadSeq,d=sel.d;
+  const [{data,error},who]=await Promise.all([sb.rpc('ballera_taken_slots',{p_day:d}),sb.rpc('ballera_day_schedule',{p_day:d})]);
+  if(my!==loadSeq)return;
+  if(error){status('Couldn\u2019t load booked times. Reload to try again.',1);return}
+  status('');
+  taken=(data||[]).map(x=>typeof x==='object'?Object.values(x)[0]:x).map(Number);
+  sched=who&&!who.error&&Array.isArray(who.data)?who.data:null;
+  renderTimes();renderSched();
+}
+for(const [id,dir] of [['dprev',-1],['dnext',1]])$(id).addEventListener('click',()=>{const el=$('days');el.scrollBy({left:dir*el.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('days').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('days').scrollBy({left:(e.key==='ArrowRight'?1:-1)*$('days').clientWidth*.85})}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;sel.d=b.dataset.d;sel.s=null;sel.n=1;taken=[];sched=[];renderDays();renderTimes();renderSched();loadTaken()});
+$('times').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');if(!b||b.disabled)return;
+  const s=+b.dataset.s;
+  if(sel.s===null){sel.s=s;sel.n=1}
+  else if(s>=sel.s&&s<sel.s+sel.n){if(sel.n===2){sel.s=s===sel.s?sel.s+1:sel.s;sel.n=1}else sel.s=null}
+  else if(sel.n===1&&(s===sel.s+1||s===sel.s-1)){sel.s=Math.min(s,sel.s);sel.n=2}
+  else{sel.s=s;sel.n=1}
+  showErr('time',false,$('times'));renderTimes()});
+
+/* bookings made on this phone */
+const KEY='bgs-bookings';
+const loadMine=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
+const saveMine=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+function renderMine(){
+  const list=loadMine().filter(b=>b.d>=today).sort((a,b)=>(a.d+pad(a.s)).localeCompare(b.d+pad(b.s)));
+  $('mine').innerHTML=list.length?list.map(b=>`<li><span><strong>${esc(dayName(b.d))}</strong><br>${slotLabel(b.s)} – ${slotLabel(b.s+(b.n||2))} · ${esc(b.name)}</span><button class="x" type="button" data-cancel="${esc(b.id)}">Cancel</button>${dueHtml(b)}</li>`).join(''):'<li style="color:var(--mute)">None yet.</li>';
+}
+$('mine').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-cancel]');if(!b||!sb)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to cancel';return}
+  b.disabled=true;
+  const all=loadMine(),bk=all.find(x=>x.id===b.dataset.cancel);
+  const {error}=await sb.rpc('ballera_cancel_booking',{p_id:bk.id,p_code:bk.code});
+  if(error){b.disabled=false;b.textContent='Couldn\u2019t cancel. Try again';return}
+  saveMine(all.filter(x=>x.id!==bk.id));renderMine();if(bk.d===sel.d)loadTaken();
+});
+
+/* ---------- equipment collection ---------- */
+// The server does the cancelling (15 minutes after the start). This only asks, confirms and explains.
+const EARLY=15,GRACE=15,state={},snooze={};
+const minsNow=()=>nowTZ().half*30;
+const clock=m=>{const H=Math.floor(m/60),x=H%12||12;return x+':'+pad(m%60)+(H<12?'am':'pm')};
+const isOpen=b=>b.d===nowTZ().d&&state[b.id]==='waiting'&&minsNow()>=b.s*30-EARLY&&minsNow()<(b.s+(b.n||2))*30;
+function dueHtml(b){
+  if(b.d!==today)return'';
+  if(state[b.id]==='collected')return'<span class="due"><span class="got">\u2713 Equipment collected</span></span>';
+  if(isOpen(b))return`<span class="due">Confirm by <strong>${clock(b.s*30+GRACE)}</strong> or this booking is cancelled.<button class="go" type="button" data-got="${esc(b.id)}">I\u2019ve collected the Launch Monitor and Balls</button></span>`;
+  return state[b.id]==='waiting'?`<span class="due">Collect the equipment and confirm here by <strong>${clock(b.s*30+GRACE)}</strong>.</span>`:'';
+}
+let asking=null,checking=false;
+async function checkCollect(){
+  if(!sb||checking)return;checking=true;
+  try{
+    const now=loadMine().filter(b=>b.d===nowTZ().d);
+    for(const b of now){
+      if(state[b.id]==='collected'||state[b.id]==='exempt')continue;
+      const {data,error}=await sb.rpc('ballera_booking_status',{p_id:b.id,p_code:b.code});
+      if(error||!data)continue;
+      if(data==='expired'||data==='gone'){
+        saveMine(loadMine().filter(x=>x.id!==b.id));
+        $('expired').textContent=`Your ${slotLabel(b.s)} booking today was cancelled${data==='expired'?' as a no show, because the equipment wasn\u2019t confirmed as collected within 15 minutes of the start time. You can book again if a time is free.':'.'}`;
+        $('expired').classList.remove('hidden');
+        if(asking===b.id){asking=null;$('collect').close()}
+        if(b.d===sel.d)loadTaken();
+      }else state[b.id]=data;
+    }
+  }catch(e){}finally{checking=false}
+  if(!document.activeElement||!document.activeElement.dataset.sure)renderMine();
+  ask();
+}
+function ask(){
+  const b=loadMine().find(x=>isOpen(x)&&minsNow()>=x.s*30); // pops up from the start time, not before
+  if(!b){if(asking){asking=null;$('collect').close()}return}
+  const left=Math.ceil(b.s*30+GRACE-minsNow());
+  $('cwhen').textContent=`Your session: ${slotLabel(b.s)} \u2013 ${slotLabel(b.s+(b.n||2))}`;
+  $('cleft').textContent=left>0?`Confirm by ${clock(b.s*30+GRACE)} (${left} min left) or your booking is cancelled automatically.`:'Time is up. Your booking is about to be cancelled.';
+  if(asking||Date.now()<(snooze[b.id]||0))return;
+  asking=b.id;$('cerr').classList.add('hidden');$('collect').showModal();
+}
+async function gotIt(id,btn){
+  const b=loadMine().find(x=>x.id===id);if(!b||!sb)return;
+  btn.disabled=true;let r=null;
+  try{r=await sb.rpc('ballera_confirm_collected',{p_id:b.id,p_code:b.code})}catch(e){}
+  btn.disabled=false;
+  if(!r||r.error||r.data==='early'){$('cerr').classList.remove('hidden');if(!$('collect').open){btn.textContent='Couldn\u2019t save. Tap to try again'}return}
+  if(r.data==='collected'){state[id]='collected';asking=null;if($('collect').open)$('collect').close();renderMine()}
+  else checkCollect();
+}
+$('cyes').addEventListener('click',()=>{if(asking)gotIt(asking,$('cyes'))});
+$('cno').addEventListener('click',()=>$('collect').close());
+// "Not yet" (or Esc) asks again in 3 minutes.
+$('collect').addEventListener('close',()=>{if(asking){snooze[asking]=Date.now()+180000;asking=null}});
+$('mine').addEventListener('click',e=>{const g=e.target.closest('[data-got]');if(g)gotIt(g.dataset.got,g)});
+
+function showErr(id,bad,box){
+  const el=box||$(id);el.classList.toggle(box?'badbox':'bad',bad);$('e-'+id).classList.toggle('hidden',!bad);
+  if($(id)&&id!=='time')$(id).setAttribute('aria-invalid',bad?'true':'false');
+  return bad;
+}
+for(const id of ['fname','fphone','femail','fagree'])$(id).addEventListener(id==='fagree'?'change':'input',()=>showErr(id,false,id==='fagree'?$('agreebox'):null));
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className='msg'+(bad?' err':'')};
+const ERR={NAME_REQUIRED:'Please enter your name.',PHONE_REQUIRED:'Please enter an Australian mobile number.',EMAIL_REQUIRED:'Please enter a valid email address.',TERMS_REQUIRED:'Please agree to the terms and conditions.',BAD_DAY:'Bookings can be made from today up to 2 months ahead.',BAD_TIME:'Please pick half-hours between 5:30pm and 9:30pm. The last booking finishes at 9:30pm.',BAD_LENGTH:'You can book one or two half-hours.',PAST_TIME:'That time has already passed. Pick a later one.',NAME_LIMIT:'There\u2019s already a booking under this name on that day. The limit is one 1-hour session per person per day.',SLOT_TAKEN:'Sorry, that time was just taken. Pick another.'};
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const name=$('fname').value.trim(),phone=$('fphone').value.trim(),email=$('femail').value.trim();
+  const miss=[];
+  if(showErr('time',sel.s===null,$('times')))miss.push($('times'));
+  if(showErr('fname',!name))miss.push($('fname'));
+  if(showErr('fphone',!/^(0|61|610)?4\d{8}$/.test(phone.replace(/\D/g,''))))miss.push($('fphone'));
+  if(showErr('femail',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))miss.push($('femail'));
+  if(showErr('fagree',!$('fagree').checked,$('agreebox'))){$('terms').open=true;miss.push($('fagree'))}
+  if(miss.length){say('You\u2019ve missed '+(miss.length===1?'a required field':miss.length+' required fields')+'. Please fill in everything marked in red.',1);miss[0].scrollIntoView({block:'center',behavior:'smooth'});if(miss[0].tagName!=='DIV')miss[0].focus({preventScroll:true});return}
+  if(!sb)return say('The booking system isn\u2019t connected yet.',1);
+  busy=true;$('go').disabled=true;say('Booking…');
+  const d=sel.d,s=sel.s,n=sel.n;
+  try{
+    const {data,error}=await sb.rpc('ballera_make_booking',{p_name:name,p_phone:phone,p_email:email,p_day:d,p_slot:s,p_slots:n,p_agree:true});
+    if(error){const code=Object.keys(ERR).find(k=>(error.message||'').includes(k));say(code?ERR[code]:'Couldn\u2019t save the booking. Please try again.',1);if(code==='SLOT_TAKEN'||code==='PAST_TIME')loadTaken();return}
+    const r=Array.isArray(data)?data[0]:data;
+    saveMine([...loadMine(),{id:r.booking_id,code:r.cancel_code,d,s,n,name}]);renderMine();checkCollect();
+    $('msg').className='msg';
+    $('msg').innerHTML=`<div class="ok">You're booked: <strong>${esc(dayName(d))}, ${slotLabel(s)} – ${slotLabel(s+n)}</strong> (${n===2?'1 hour':'30 minutes'}).<br><br><strong>Collect the Balls and Launch Monitor from the Ballera Bar</strong> when you arrive, and return them there when you finish.<br><br><strong>Then open this page on this phone and confirm you have them.</strong> If you haven\u2019t confirmed by ${clock(s*30+15)}, your booking is cancelled automatically.</div>`;
+    sel.s=null;sel.n=1;for(const i of ['fname','fphone','femail'])$(i).value='';$('fagree').checked=false;
+    loadTaken();
+  }catch(err){say('Couldn\u2019t reach the booking system. Check your connection and try again.',1)}
+  finally{busy=false;$('go').disabled=false}
+});
+
+/* ---------- QR ---------- */
+const siteUrl=()=>(/^https:\/\//.test(C.siteUrl||'')?C.siteUrl:location.origin+location.pathname);
+function drawQR(){
+  const url=siteUrl();
+  if(!/^https:\/\//.test(url)){$('qrbox').innerHTML='<p style="color:#b3261e;font-weight:600">No QR code yet. This page is open from a file on this computer, which phones can\u2019t reach. Put the site online (GitHub Pages) and open the QR code tab from its web address.</p>';$('qrurl').textContent='';return}
+  if(typeof qrcode!=='function'){$('qrbox').textContent='QR code couldn\u2019t load.';return}
+  const q=qrcode(0,'H');q.addData(url);q.make();
+  $('qrbox').innerHTML='<div class="qrwrap">'+q.createSvgTag({cellSize:8,margin:2,scalable:true}).replace(/fill="#000000"/g,'fill="#0f4d34"').replace(/fill="black"/g,'fill="#0f4d34"')+'<div class="qrlogo" aria-hidden="true"><img src="logo.png" alt=""></div></div>';
+  $('qrurl').textContent=url;
+}
+$('print').addEventListener('click',()=>print());
+
+/* ---------- staff ---------- */
+let staffRows=[],idle=null;
+const lockSay=(t,bad)=>{$('lockmsg').textContent=t;$('lockmsg').className='msg'+(bad?' err':'')};
+const toEmail=u=>u.includes('@')?u:u+'@'+C.staffEmailDomain;
+async function checkStaff(){
+  if(!sb){lockSay('The booking system isn\u2019t connected yet.',1);return}
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session)showStaff();else{$('isstaff').classList.add('hidden');$('lock').classList.remove('hidden')}
+}
+$('lock').addEventListener('submit',async e=>{
+  e.preventDefault();if(!sb)return;
+  const u=$('lu').value.trim().toLowerCase(),p=$('lp').value;
+  if(!u||!p)return lockSay('Enter the username and password.',1);
+  $('lockgo').disabled=true;lockSay('Checking…');
+  const {error}=await sb.auth.signInWithPassword({email:toEmail(u),password:p});
+  $('lockgo').disabled=false;
+  if(error)return lockSay('Wrong username or password.',1);
+  $('lp').value='';lockSay('');showStaff();
+});
+async function showStaff(){
+  const {data:ok}=await sb.rpc('ballera_is_staff');
+  if(!ok){await sb.auth.signOut();$('isstaff').classList.add('hidden');$('lock').classList.remove('hidden');return lockSay('This login isn\u2019t on the staff list.',1)}
+  $('lock').classList.add('hidden');$('isstaff').classList.remove('hidden');
+  loadStaff();bump();
+}
+async function loadStaff(){
+  const {data,error}=await sb.from('ballera_bookings').select('id,day,start_slot,slots,name,phone,email,created_at,terms_agreed_at,collected_at').gte('day',nowTZ().d).order('day').order('start_slot');
+  if(error){$('staffmsg').textContent='Couldn\u2019t load bookings.';$('staffmsg').className='msg err';return}
+  $('staffmsg').textContent='';staffRows=data||[];renderStaff();loadLog();loadPast();
+}
+const afterHours=r=>r.start_slot<FIRST||r.start_slot+r.slots>LAST+1;
+function renderStaff(){
+  const t=nowTZ().d,wk=addDays(t,6);
+  const tod=staffRows.filter(r=>r.day===t).length,week=staffRows.filter(r=>r.day<=wk).length;
+  $('stats').innerHTML=[[tod,'bookings today'],[week,'next 7 days'],[staffRows.length,'upcoming total'],[staffRows.filter(r=>r.day===t).reduce((a,r)=>a+r.slots,0)/2,'hours booked today']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  $('rows').innerHTML=staffRows.length?staffRows.map(r=>`<tr><td><strong>${esc(dayName(r.day))}</strong><br>${slotLabel(r.start_slot)} – ${slotLabel(r.start_slot+r.slots)}${afterHours(r)?'<br><small>After hours</small>':''}</td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${esc(new Date(r.created_at).toLocaleString('en-AU',{timeZone:TZ,day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</td><td>${r.collected_at?'Collected '+esc(new Date(r.collected_at).toLocaleTimeString('en-AU',{timeZone:TZ,hour:'numeric',minute:'2-digit'})):afterHours(r)?'Not needed':r.day===t?`<button type="button" data-col="${esc(r.id)}">Mark collected</button>`:'Not yet'}</td><td><button class="x" type="button" data-id="${esc(r.id)}">Cancel</button></td></tr>`).join(''):'<tr><td colspan="7" style="color:var(--mute)">No upcoming bookings.</td></tr>';
+}
+for(const list of ['rows','ahrows'])$(list).addEventListener('click',async e=>{
+  const b=e.target.closest('[data-id]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again';return}
+  b.disabled=true;
+  const {error}=await sb.from('ballera_bookings').delete().eq('id',b.dataset.id);
+  if(error){b.disabled=false;b.textContent='Failed';return}
+  loadStaff();loadTaken();
+});
+$('rows').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-col]');if(!b)return;
+  b.disabled=true;
+  const {error}=await sb.rpc('ballera_staff_mark_collected',{p_id:b.dataset.col});
+  if(error){b.disabled=false;b.textContent='Failed. Try again';return}
+  loadStaff();
+});
+/* sessions outside normal hours, added by staff */
+const AHERR={NOT_STAFF:'Please log in again.',NAME_REQUIRED:'Please enter a name or group.',PHONE_REQUIRED:'Please enter an Australian mobile number, like 0412 345 678.',EMAIL_REQUIRED:'Please enter a valid email address.',BAD_DAY:'Pick a date up to 1 month back or 2 months ahead.',BAD_TIME:'Please choose a start and finish time.',NORMAL_HOURS:'That\u2019s inside normal hours (5:30pm to 9:30pm). Use the Book page for it.',SLOT_TAKEN:'That overlaps another booking on that day. Check the times.'};
+const ahSay=(t,bad)=>{$('ahmsg').textContent=t;$('ahmsg').className='msg'+(bad?' err':'')};
+const times=(from,to)=>{let o='<option value="">Choose</option>';for(let s=from;s<=to;s++)o+=`<option value="${s}">${s===48?'Midnight':slotLabel(s)}</option>`;return o};
+$('ahstart').innerHTML=times(0,47);$('ahend').innerHTML=times(1,48);
+$('ahstart').addEventListener('change',()=>{const s=$('ahstart').value,old=$('ahend').value;$('ahend').innerHTML=times(s===''?1:+s+1,48);if(+old>+s)$('ahend').value=old});
+$('ahform').addEventListener('submit',async e=>{
+  e.preventDefault();if(!sb||$('ahgo').disabled)return;
+  const name=$('ahname').value.trim(),day=$('ahday').value,s=$('ahstart').value,f=$('ahend').value,phone=$('ahphone').value.trim(),email=$('ahemail').value.trim();
+  for(const [bad,id,code] of [[!name,'ahname','NAME_REQUIRED'],[!day,'ahday','BAD_DAY'],[s==='','ahstart','BAD_TIME'],[f==='','ahend','BAD_TIME'],[!/^(0|61|610)?4\d{8}$/.test(phone.replace(/\D/g,'')),'ahphone','PHONE_REQUIRED'],[!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),'ahemail','EMAIL_REQUIRED']])if(bad){ahSay(AHERR[code],1);$(id).focus();return}
+  $('ahgo').disabled=true;ahSay('Saving…');
+  try{
+    const {error}=await sb.rpc('ballera_staff_add_session',{p_name:name,p_phone:phone,p_email:email,p_day:day,p_slot:+s,p_slots:f-s});
+    if(error){const code=Object.keys(AHERR).find(k=>(error.message||'').includes(k));ahSay(code?AHERR[code]:'Couldn\u2019t save the session. Please try again.',1);return}
+    ahSay(`Added: ${name}, ${dayName(day)}, ${slotLabel(+s)} – ${slotLabel(+f)}.`);
+    for(const i of ['ahname','ahphone','ahemail','ahstart'])$(i).value='';$('ahend').innerHTML=times(1,48);
+    loadStaff();loadTaken();
+  }catch(err){ahSay('Couldn\u2019t reach the booking system. Check your connection and try again.',1)}
+  finally{$('ahgo').disabled=false}
+});
+// Past days drop off "Upcoming bookings", so past after-hours sessions are listed here in case one needs removing.
+async function loadPast(){
+  const t=nowTZ().d,from=addMonths(t,-1);
+  $('ahday').min=from;$('ahday').max=addMonths(t,2);if(!$('ahday').value)$('ahday').value=t;
+  const {data,error}=await sb.from('ballera_bookings').select('id,day,start_slot,slots,name,phone,email').gte('day',from).lt('day',t).order('day',{ascending:false}).order('start_slot');
+  if(error){ahSay('Couldn\u2019t load past sessions.',1);return}
+  const past=data.filter(afterHours);
+  $('ahpast').classList.toggle('hidden',!past.length);
+  $('ahrows').innerHTML=past.map(r=>`<tr><td><strong>${esc(dayName(r.day))}</strong><br>${slotLabel(r.start_slot)} – ${slotLabel(r.start_slot+r.slots)}</td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><button class="x" type="button" data-id="${esc(r.id)}">Remove</button></td></tr>`).join('');
+}
+$('refresh').addEventListener('click',loadStaff);
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();clearTimeout(idle);checkStaff()});
+function bump(){clearTimeout(idle);idle=setTimeout(async()=>{await sb.auth.signOut();checkStaff()},15*60*1000)}
+for(const x of ['pointerdown','keydown'])addEventListener(x,()=>{if(!$('isstaff').classList.contains('hidden'))bump()},true);
+const logStamp=x=>new Date(x).toLocaleString('en-AU',{timeZone:TZ,day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const noShow=r=>r.cancelled_by==='system (equipment not collected)';
+const logWhat=r=>r.action==='booked'?(afterHours(r)?'Booked (after hours)':'Booked'):noShow(r)?'Cancelled: No show (equipment not collected)':'Cancelled'+(r.cancelled_by?' by '+r.cancelled_by:'');
+const picked=new Set(); // ids of the ticked log entries
+let delSure=false,deleting=false;
+function showPicked(){
+  delSure=false;
+  document.querySelectorAll('#logdays [data-log]').forEach(c=>c.checked=picked.has(+c.dataset.log));
+  document.querySelectorAll('#logdays [data-all]').forEach(a=>{
+    const c=[...a.closest('.logday').querySelectorAll('[data-log]')],n=c.filter(x=>x.checked).length;
+    a.checked=n===c.length;a.indeterminate=n>0&&n<c.length;
+  });
+  $('logbar').classList.toggle('hidden',!picked.size);
+  $('logcount').textContent=picked.size+' ticked';
+  $('logdel').textContent='Delete';
+}
+$('logdays').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.log)t.checked?picked.add(+t.dataset.log):picked.delete(+t.dataset.log);
+  else if('all' in t.dataset)t.closest('.logday').querySelectorAll('[data-log]').forEach(c=>t.checked?picked.add(+c.dataset.log):picked.delete(+c.dataset.log));
+  else return;
+  $('logmsg').textContent='';showPicked();
+});
+$('logclear').addEventListener('click',()=>{picked.clear();showPicked()});
+$('logdel').addEventListener('click',async()=>{
+  if(!picked.size||deleting)return;
+  if(!delSure){delSure=true;$('logdel').textContent=`Tap again to delete ${picked.size} for good`;return}
+  deleting=true;$('logdel').disabled=true;
+  const {data,error}=await sb.rpc('ballera_delete_log_entries',{p_ids:[...picked]});
+  deleting=false;$('logdel').disabled=false;
+  if(error){showPicked();$('logmsg').textContent='Couldn\u2019t delete those entries. Please try again.';$('logmsg').className='msg err';return}
+  picked.clear();showPicked();await loadLog();
+  if(!$('logmsg').textContent){$('logmsg').textContent=`Deleted ${data} log ${data===1?'entry':'entries'}.`;$('logmsg').className='msg'}
+});
+async function loadLog(){
+  const all=[];let from=0;
+  while(true){
+    const {data,error}=await sb.from('ballera_booking_log').select('*').order('id',{ascending:false}).range(from,from+999);
+    if(error){$('logmsg').textContent='Couldn\u2019t load the log.';$('logmsg').className='msg err';return}
+    all.push(...data);if(data.length<1000)break;from+=1000;
+  }
+  $('logmsg').textContent='';
+  const ids=new Set(all.map(r=>r.id));for(const id of picked)if(!ids.has(id))picked.delete(id);
+  if(!all.length){$('logdays').innerHTML='<p style="color:var(--mute)">Nothing logged yet.</p>';showPicked();return}
+  const open=new Set([...document.querySelectorAll('.logday[open]')].map(d=>d.dataset.day));
+  const byDay={};for(const r of all)(byDay[r.day]=byDay[r.day]||[]).push(r);
+  const days=Object.keys(byDay).sort().reverse();
+  $('logdays').innerHTML=days.map(d=>{
+    const rows=byDay[d].slice().sort((a,b)=>a.start_slot-b.start_slot||a.id-b.id);
+    const booked=rows.filter(r=>r.action==='booked'),cancelled=rows.filter(r=>r.action==='cancelled');
+    const gone=new Set(cancelled.map(r=>r.booking_id));
+    const hrs=booked.filter(r=>!gone.has(r.booking_id)).reduce((a,r)=>a+r.slots,0)/2;
+    return `<details class="logday" data-day="${esc(d)}"${open.has(d)?' open':''}>
+      <summary><b>${esc(dayName(d))}</b>
+        <span class="pill ok">${booked.length} booked</span>
+        <span class="pill no">${cancelled.length} cancelled</span>
+        <span class="pill">${hrs} hr${hrs===1?'':'s'} in use</span></summary>
+      <div class="inner scroll"><label class="tick"><input type="checkbox" data-all> Tick all for this day</label><table class="stack"><thead><tr><th>Tick</th><th>Time</th><th>What</th><th>Name</th><th>Mobile</th><th>Email</th><th>Logged</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td class="pick"><label class="tick"><input type="checkbox" data-log="${esc(r.id)}" aria-label="Tick to delete: ${esc(r.name)}, ${slotLabel(r.start_slot)}, ${esc(logWhat(r))}"></label></td><td class="when">${slotLabel(r.start_slot)} – ${slotLabel(r.start_slot+r.slots)}</td><td><strong>${esc(logWhat(r))}</strong></td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${esc(logStamp(r.logged_at))}</td></tr>`).join('')}
+      </tbody></table></div></details>`;
+  }).join('');
+  showPicked();
+}
+$('logcsv').addEventListener('click',async()=>{
+  const all=[];let from=0;
+  while(true){const {data,error}=await sb.from('ballera_booking_log').select('*').order('id').range(from,from+999);if(error){$('logmsg').textContent='Couldn\u2019t download the log.';$('logmsg').className='msg err';return}all.push(...data);if(data.length<1000)break;from+=1000}
+  const stamp=x=>x?new Date(x).toLocaleString('en-AU',{timeZone:TZ}):'';
+  const lines=[['Logged at','Action','Cancelled by','Reason','Date','Day','Start','End','Minutes','Name','Mobile','Email','Booked at','Terms agreed at','Booking ID'],...all.map(r=>[stamp(r.logged_at),r.action,noShow(r)?'system':r.cancelled_by||'',noShow(r)?'No show (equipment not collected)':'',r.day,fmt(r.day,{weekday:'long'}),slotLabel(r.start_slot),slotLabel(r.start_slot+r.slots),r.slots*30,r.name,r.phone,r.email,stamp(r.booked_at),stamp(r.terms_agreed_at),r.booking_id])];
+  const blob=new Blob(['\ufeff'+lines.map(l=>l.map(cell).join(',')).join('\r\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=document.title.replace(' bookings','')+' booking log.csv';document.body.append(a);a.click();a.remove();
+});
+const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+$('csv').addEventListener('click',async()=>{
+  const {data,error}=await sb.from('ballera_bookings').select('day,start_slot,slots,name,phone,email,created_at,terms_agreed_at').order('day').order('start_slot');
+  if(error){$('staffmsg').textContent='Couldn\u2019t download.';$('staffmsg').className='msg err';return}
+  const stamp=x=>x?new Date(x).toLocaleString('en-AU',{timeZone:TZ}):'';
+  const lines=[['Date','Day','Start','End','Minutes','Name','Mobile','Email','Booked at','Terms agreed at'],...(data||[]).map(r=>[r.day,fmt(r.day,{weekday:'long'}),slotLabel(r.start_slot),slotLabel(r.start_slot+r.slots),r.slots*30,r.name,r.phone,r.email,stamp(r.created_at),stamp(r.terms_agreed_at)])];
+  const blob=new Blob(['\ufeff'+lines.map(l=>l.map(cell).join(',')).join('\r\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Ballera Golf Sim bookings.csv';document.body.append(a);a.click();a.remove();
+});
+
+/* ---------- app install ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const iOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let hideInstall=false;try{hideInstall=localStorage.getItem('bgs-install-hide')==='1'}catch(e){}
+let deferred=null;
+if(!standalone&&!hideInstall){
+  if(iOS){$('installtext').innerHTML='<strong>Get the Golf Sim app.</strong> In Safari, tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.';$('install').classList.remove('hidden')}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installbtn').classList.remove('hidden');$('install').classList.remove('hidden')});
+}
+$('installbtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('install').classList.add('hidden')});
+$('installno').addEventListener('click',()=>{$('install').classList.add('hidden');try{localStorage.setItem('bgs-install-hide','1')}catch(e){}});
+addEventListener('appinstalled',()=>$('install').classList.add('hidden'));
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const net=()=>{if(!navigator.onLine)status('You\u2019re offline. Connect to the internet to see times and book.',1);else if(configured&&sb){status('');loadTaken()}};
+addEventListener('online',net);addEventListener('offline',net);
+
+/* ---------- start ---------- */
+buildDays();renderDays();renderTimes();renderMine();route();loadTaken();checkCollect();if(!navigator.onLine)net();
+setInterval(()=>{const d=nowTZ().d;if(d!==today){buildDays();renderDays();renderMine()}if(!document.hidden){loadTaken();checkCollect()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadTaken();checkCollect()}});
+}
+</script>
+</body>
+</html>
